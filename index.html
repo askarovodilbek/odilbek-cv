@@ -1,0 +1,766 @@
+```html
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Аскаров Одилбек (Odilbek Askarov) — Аналитик данных & AI/LLM</title>
+  <!-- Подключение шрифтов Inter и JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Подключение Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Стили для аккуратной печати и сохранения резюме в PDF */
+    @media print {
+      @page {
+        margin: 12mm;
+        size: A4 portrait;
+      }
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 11pt;
+      }
+      main {
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        max-width: 100% !important;
+      }
+      .print-card {
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .print-reset-text {
+        color: #0f172a !important;
+      }
+      .print-muted-text {
+        color: #475569 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-indigo-600 selection:text-white">
+
+  <!-- Уведомление (Toast) при копировании контакта -->
+  <div id="toast" class="no-print fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 text-white px-4 py-3 text-sm font-medium shadow-xl border border-slate-700/80 transition-all">
+    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toast-text">Скопировано</span>
+  </div>
+
+  <!-- Верхняя панель навигации -->
+  <header class="no-print sticky top-0 z-40 backdrop-blur-md bg-slate-50/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-[1060px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Логотип / Инициалы -->
+      <a href="#" class="flex items-center gap-2.5 font-bold text-base tracking-tight text-slate-900 dark:text-white">
+        <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-700 text-white flex items-center justify-center text-xs font-mono font-bold shadow-sm">AO</span>
+        <span data-i18n="nav_name">Одилбек Аскаров</span>
+      </a>
+
+      <!-- Якорные ссылки -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-400">
+        <a href="#about" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" data-i18n="nav_about">Профиль</a>
+        <a href="#experience" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" data-i18n="nav_experience">Опыт</a>
+        <a href="#projects" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" data-i18n="nav_projects">Проект</a>
+        <a href="#skills" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" data-i18n="nav_skills">Навыки</a>
+        <a href="#education" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" data-i18n="nav_education">Образование</a>
+      </nav>
+
+      <!-- Переключатели языка (RU / EN) и темы -->
+      <div class="flex items-center gap-2">
+        <div class="inline-flex rounded-xl bg-slate-200/80 dark:bg-slate-800/90 p-1" role="group" aria-label="Language switch">
+          <button id="btn-ru" type="button" onclick="setLang('ru')" class="px-2.5 py-1 text-xs font-semibold rounded-lg transition-all bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm">
+            RU
+          </button>
+          <button id="btn-en" type="button" onclick="setLang('en')" class="px-2.5 py-1 text-xs font-semibold rounded-lg transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+            EN
+          </button>
+        </div>
+
+        <button id="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Переключить тему" class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-indigo-500/50 transition-colors">
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" />
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Основной контейнер -->
+  <main class="max-w-[1060px] mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10 sm:space-y-12">
+
+    <!-- 1. Hero / Обзор профиля -->
+    <section id="about" class="print-card rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-9 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
+        <div class="space-y-4 max-w-3xl">
+          <!-- Статус занятости -->
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span data-i18n="hero_badge">Готов к полной занятости и удалённой работе</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+              <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
+                <circle cx="12" cy="11" r="3" />
+              </svg>
+              <span data-i18n="hero_location">Ташкент (Алмазарский р-н) / Удалённо</span>
+            </span>
+          </div>
+
+          <!-- ФИО и специализация -->
+          <div>
+            <h1 class="print-reset-text text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white" data-i18n="hero_name">
+              Аскаров Одилбек
+            </h1>
+            <p class="text-base sm:text-lg font-semibold text-indigo-600 dark:text-indigo-400 mt-1.5" data-i18n="hero_role">
+              Аналитик данных • AI & LLM • Python-разработка
+            </p>
+          </div>
+
+          <!-- Ключевые тезисы профиля -->
+          <div class="print-muted-text space-y-2.5 text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed pt-1">
+            <p data-i18n="hero_bio_1">
+              Многопрофильный аналитик данных с опытом 1,5+ года в спортивной событийной аналитике (Intelldetect OÜ) и разметке данных для моделей Computer Vision и LLM (Bigbro.ai, OneForma). Студент 3-го курса направления «Банковское дело» (AIFU, Ташкент, заочная форма — готов к полному рабочему дню и автономной работе).
+            </p>
+            <p data-i18n="hero_bio_2">
+              Прошёл профильное обучение по тендерным закупкам и работе от лица ИП: уверенно разбираю тендерную документацию, проверяю договоры, отбираю поставщиков, просчитываю логистику и итоговую маржинальность сделок. Сильный пользователь Google Sheets и Microsoft Excel, знаком с 1С, Python (боты и автоматизация) и сетевыми технологиями.
+            </p>
+          </div>
+
+          <!-- Контакт в Telegram + быстрое копирование -->
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <a href="https://t.me/askarovodilbek" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+              </svg>
+              <span>@askarovodilbek</span>
+            </a>
+
+            <button type="button" onclick="copyText('@askarovodilbek')" class="no-print inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-indigo-500/50 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-medium transition-colors">
+              <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+              </svg>
+              <span data-i18n="btn_copy_tg">Скопировать Telegram</span>
+            </button>
+
+            <button type="button" onclick="window.print()" class="no-print inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-medium transition-colors">
+              <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span data-i18n="btn_pdf">Сохранить в PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Мини-блок ключевых цифр -->
+        <div class="grid grid-cols-3 lg:grid-cols-1 gap-3 shrink-0 lg:w-52">
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 p-3.5">
+            <div class="text-xl sm:text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">1.5+</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="stat_exp">года в аналитике и AI-разметке</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 p-3.5">
+            <div class="text-xl sm:text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">20+</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="stat_cert">сертификатов OneForma (LLM / QA)</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 p-3.5">
+            <div class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">3</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="stat_langs">языка: UZ (C2), RU (C1–C2), EN</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Опыт работы и сертификация -->
+    <section id="experience" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="print-reset-text text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white" data-i18n="sec_experience">
+          Опыт работы и достижения
+        </h2>
+      </div>
+
+      <div class="space-y-4">
+        <!-- Позиция 1: Intelldetect OÜ -->
+        <article class="print-card rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+            <div>
+              <h3 class="print-reset-text text-base sm:text-lg font-bold text-slate-900 dark:text-white" data-i18n="exp1_title">
+                Аналитик данных (Sports Eventing)
+              </h3>
+              <p class="text-sm font-semibold text-indigo-600 dark:text-indigo-400">Intelldetect OÜ</p>
+            </div>
+            <span class="inline-flex items-center px-3 py-1 rounded-lg text-xs font-mono font-medium bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 self-start sm:self-center" data-i18n="exp1_period">
+              05.2026 — по н.в.
+            </span>
+          </div>
+          <ul class="print-muted-text mt-3.5 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside leading-relaxed">
+            <li data-i18n="exp1_b1">Анализ и разметка спортивных событий (sports eventing), предматчевая подготовка данных и контроль качества (QA).</li>
+            <li data-i18n="exp1_b2">Ведение рабочей отчётности в Google Sheets и подготовка регулярных аналитических сводок для руководства.</li>
+            <li data-i18n="exp1_b3">Обработка, валидация и структурированный ввод данных в информационные системы и базы данных.</li>
+          </ul>
+        </article>
+
+        <!-- Позиция 2: Bigbro.ai -->
+        <article class="print-card rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+            <div>
+              <h3 class="print-reset-text text-base sm:text-lg font-bold text-slate-900 dark:text-white" data-i18n="exp2_title">
+                Разметчик данных (Computer Vision)
+              </h3>
+              <p class="text-sm font-semibold text-indigo-600 dark:text-indigo-400">Bigbro.ai</p>
+            </div>
+            <span class="inline-flex items-center px-3 py-1 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 self-start sm:self-center" data-i18n="exp2_period">
+              05.2025 — 09.2026
+            </span>
+          </div>
+          <ul class="print-muted-text mt-3.5 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside leading-relaxed">
+            <li data-i18n="exp2_b1">Аннотирование спортивных видеоматериалов для обучения моделей компьютерного зрения (Computer Vision).</li>
+            <li data-i18n="exp2_b2">Детекция и трекинг объектов на поле с использованием Bounding Box, валидация и корректировка предсказаний ИИ.</li>
+            <li data-i18n="exp2_b3">Работа в распределённой команде по разметке данных со строгим соблюдением метрик точности и гайдлайнов.</li>
+          </ul>
+        </article>
+
+        <!-- Блок 3: OneForma & Тендерная аналитика -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <article class="print-card rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="print-reset-text text-base font-bold text-slate-900 dark:text-white" data-i18n="exp3_title">
+                Оценка LLM и языковые проекты
+              </h3>
+              <span class="text-xs font-mono px-2.5 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">20+ certs</span>
+            </div>
+            <p class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mb-3">OneForma</p>
+            <p class="print-muted-text text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="exp3_desc">
+              Более 20 подтверждённых сертификатов OneForma по оценке больших языковых моделей (LLM evaluation), транскрибации аудио и работе с языковыми парами (RU–EN, RU–UZ, EN–UZ, UZ–EN).
+            </p>
+          </article>
+
+          <article class="print-card rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="print-reset-text text-base font-bold text-slate-900 dark:text-white" data-i18n="exp4_title">
+                Тендерная аналитика и закупки (ИП)
+              </h3>
+              <span class="text-xs font-medium px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300" data-i18n="exp4_badge">Профильная подготовка</span>
+            </div>
+            <p class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mb-3" data-i18n="exp4_sub">Анализ закупок и юнит-экономика сделок</p>
+            <p class="print-muted-text text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="exp4_desc">
+              Разбор тендерной документации, проверка договоров, поиск и сравнение поставщиков, расчёт логистики, себестоимости и итоговой маржинальности участия в закупках.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Ключевой пет-проект: SverkAI -->
+    <section id="projects" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="print-reset-text text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white" data-i18n="sec_projects">
+          Ключевой проект
+        </h2>
+        <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60" data-i18n="project_tag">
+          Python • Автоматизация отчётности
+        </span>
+      </div>
+
+      <article class="print-card rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <h3 class="print-reset-text text-lg sm:text-xl font-bold text-slate-900 dark:text-white">SverkAI</h3>
+              <span class="text-xs font-mono px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">@sverkai_ai_bot</span>
+            </div>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1" data-i18n="project_subtitle">
+              Telegram-бот для автоматической сверки таблиц, выгрузок из 1С и генерации PDF-отчётов
+            </p>
+          </div>
+          <a href="https://t.me/sverkai_ai_bot" target="_blank" rel="noopener noreferrer" class="no-print inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-indigo-600 hover:bg-slate-800 dark:hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold transition-colors shrink-0">
+            <span data-i18n="project_open_btn">Открыть бота в Telegram</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="pt-4 space-y-4">
+          <p class="print-muted-text text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="project_desc">
+            Практический инструмент для финансовой и операционной сверки табличных данных (.xlsx, .csv, выгрузки из 1С и Google Sheets). Бот принимает два файла, сопоставляет записи по ключевому столбцу и столбцу значений, находит расхождения и формирует готовый PDF-отчёт с интерфейсом на русском, английском и узбекском языках.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <span class="text-xs font-semibold text-slate-400 dark:text-slate-500 mr-1" data-i18n="stack_label">Технологии:</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Python</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">aiogram</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">pandas</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">openpyxl</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">reportlab</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 4. Навыки (сгруппированные без лишнего шума) -->
+    <section id="skills" class="space-y-4">
+      <h2 class="print-reset-text text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white" data-i18n="sec_skills">
+        Ключевые компетенции
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Группа 1: Аналитика и финансы -->
+        <div class="print-card rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm space-y-3.5">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+              </svg>
+            </span>
+            <h3 class="print-reset-text text-base font-bold text-slate-900 dark:text-white" data-i18n="skill_cat1">
+              Аналитика данных и финансы
+            </h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Google Sheets</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200" data-i18n="sk_excel">Microsoft Excel (сводные таблицы)</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200" data-i18n="sk_1c">1С (базовый)</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200" data-i18n="sk_eda">Разведочный анализ (EDA)</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200" data-i18n="sk_math">Математическая статистика</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200" data-i18n="sk_tender">Тендерные закупки и маржинальность</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200" data-i18n="sk_bank">Банковское дело</span>
+          </div>
+        </div>
+
+        <!-- Группа 2: AI, LLM и разметка данных -->
+        <div class="print-card rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm space-y-3.5">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </span>
+            <h3 class="print-reset-text text-base font-bold text-slate-900 dark:text-white" data-i18n="skill_cat2">
+              AI, LLM и разметка данных
+            </h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200" data-i18n="sk_llm_eval">Оценка и тестирование LLM</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200" data-i18n="sk_prompt">Промпт-инжиниринг</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Computer Vision (Bounding Box)</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Sports Eventing</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200" data-i18n="sk_qa">Контроль качества данных (QA)</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200" data-i18n="sk_transcribe">Транскрибация и локализация</span>
+          </div>
+        </div>
+
+        <!-- Группа 3: Разработка и сети -->
+        <div class="print-card rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm space-y-3.5">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg bg-sky-50 dark:bg-sky-950/80 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+              </svg>
+            </span>
+            <h3 class="print-reset-text text-base font-bold text-slate-900 dark:text-white" data-i18n="skill_cat3">
+              Разработка и инфраструктура
+            </h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Python (aiogram, pandas, reportlab)</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200" data-i18n="sk_sql">SQL (базовый)</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200" data-i18n="sk_web">Создание сайтов и Telegram-ботов</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200" data-i18n="sk_net">Сети: IP, DNS, HTTP/HTTPS, VPN, прокси</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200" data-i18n="sk_vps">Базовая настройка Linux-серверов</span>
+          </div>
+        </div>
+
+        <!-- Группа 4: Оформление и презентации -->
+        <div class="print-card rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm space-y-3.5">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-950/80 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </span>
+            <h3 class="print-reset-text text-base font-bold text-slate-900 dark:text-white" data-i18n="skill_cat4">
+              Презентации и инструменты
+            </h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Microsoft PowerPoint</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Microsoft Word</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Canva</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Adobe Illustrator</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200" data-i18n="sk_reports">Визуализация и отчётность</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Образование и языки -->
+    <section id="education" class="grid grid-cols-1 md:grid-cols-12 gap-4">
+      <!-- Образование (7 колонок) -->
+      <div class="md:col-span-7 print-card rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm space-y-4">
+        <h2 class="print-reset-text text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white" data-i18n="sec_education">
+          Образование и база
+        </h2>
+
+        <div class="space-y-3.5">
+          <div class="pb-3.5 border-b border-slate-100 dark:border-slate-800">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="print-reset-text text-sm sm:text-base font-bold text-slate-900 dark:text-white" data-i18n="edu1_title">
+                AIFU (Aniq va Ijtimoiy Fanlar Universiteti)
+              </h3>
+              <span class="text-xs font-mono px-2.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 shrink-0" data-i18n="edu1_course">
+                3-й курс
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1" data-i18n="edu1_desc">
+              Направление «Банковское дело» • Ташкент, заочная форма обучения (позволяет работать полный рабочий день).
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
+              <div class="font-semibold text-slate-900 dark:text-white" data-i18n="edu2_title">Математическая база</div>
+              <div class="text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="edu2_desc">2 года дополнительной углублённой подготовки по математике</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
+              <div class="font-semibold text-slate-900 dark:text-white" data-i18n="edu3_title">Английский язык</div>
+              <div class="text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="edu3_desc">1 год интенсивных языковых курсов (уровень B1–B2)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Языки (5 колонок) -->
+      <div class="md:col-span-5 print-card rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between space-y-4">
+        <div class="space-y-4">
+          <h2 class="print-reset-text text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white" data-i18n="sec_langs">
+            Владение языками
+          </h2>
+
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
+              <div>
+                <div class="font-semibold text-slate-900 dark:text-white" data-i18n="lang_uz_name">Узбекский</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400" data-i18n="lang_uz_sub">Родной язык</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300">
+                C2 / Native
+              </span>
+            </li>
+
+            <li class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
+              <div>
+                <div class="font-semibold text-slate-900 dark:text-white" data-i18n="lang_ru_name">Русский</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400" data-i18n="lang_ru_sub">Свободное владение</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300">
+                C1–C2
+              </span>
+            </li>
+
+            <li class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
+              <div>
+                <div class="font-semibold text-slate-900 dark:text-white" data-i18n="lang_en_name">Английский</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400" data-i18n="lang_en_sub">Рабочий / технический</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                B1–B2
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Быстрая ссылка на Telegram внизу карточки -->
+        <div class="no-print pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+          <span class="text-slate-500 dark:text-slate-400" data-i18n="direct_tg">Прямая связь:</span>
+          <a href="https://t.me/askarovodilbek" target="_blank" rel="noopener noreferrer" class="font-mono font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+            t.me/askarovodilbek
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Подвал -->
+  <footer class="no-print border-t border-slate-200/80 dark:border-slate-800/80 py-6 text-xs text-slate-500 dark:text-slate-400">
+    <div class="max-w-[1060px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span data-i18n="footer_copy">© 2026 Аскаров Одилбек (Odilbek Askarov).</span>
+      <span>Telegram: @askarovodilbek</span>
+    </div>
+  </footer>
+
+  <!-- Логика переключения языка, темы и копирования -->
+  <script>
+    const translations = {
+      ru: {
+        nav_name: 'Одилбек Аскаров',
+        nav_about: 'Профиль',
+        nav_experience: 'Опыт',
+        nav_projects: 'Проект',
+        nav_skills: 'Навыки',
+        nav_education: 'Образование',
+        hero_badge: 'Готов к полной занятости и удалённой работе',
+        hero_location: 'Ташкент (Алмазарский р-н) / Удалённо',
+        hero_name: 'Аскаров Одилбек',
+        hero_role: 'Аналитик данных • AI & LLM • Python-разработка',
+        hero_bio_1: 'Многопрофильный аналитик данных с опытом 1,5+ года в спортивной событийной аналитике (Intelldetect OÜ) и разметке данных для моделей Computer Vision и LLM (Bigbro.ai, OneForma). Студент 3-го курса направления «Банковское дело» (AIFU, Ташкент, заочная форма — готов к полному рабочему дню и автономной работе).',
+        hero_bio_2: 'Прошёл профильное обучение по тендерным закупкам и работе от лица ИП: уверенно разбираю тендерную документацию, проверяю договоры, отбираю поставщиков, просчитываю логистику и итоговую маржинальность сделок. Сильный пользователь Google Sheets и Microsoft Excel, знаком с 1С, Python (боты и автоматизация) и сетевыми технологиями.',
+        btn_copy_tg: 'Скопировать Telegram',
+        btn_pdf: 'Сохранить в PDF',
+        stat_exp: 'года в аналитике и AI-разметке',
+        stat_cert: 'сертификатов OneForma (LLM / QA)',
+        stat_langs: 'языка: UZ (C2), RU (C1–C2), EN',
+        sec_experience: 'Опыт работы и достижения',
+        exp1_title: 'Аналитик данных (Sports Eventing)',
+        exp1_period: '05.2026 — по н.в.',
+        exp1_b1: 'Анализ и разметка спортивных событий (sports eventing), предматчевая подготовка данных и контроль качества (QA).',
+        exp1_b2: 'Ведение рабочей отчётности в Google Sheets и подготовка регулярных аналитических сводок для руководства.',
+        exp1_b3: 'Обработка, валидация и структурированный ввод данных в информационные системы и базы данных.',
+        exp2_title: 'Разметчик данных (Computer Vision)',
+        exp2_period: '05.2025 — 09.2026',
+        exp2_b1: 'Аннотирование спортивных видеоматериалов для обучения моделей компьютерного зрения (Computer Vision).',
+        exp2_b2: 'Детекция и трекинг объектов на поле с использованием Bounding Box, валидация и корректировка предсказаний ИИ.',
+        exp2_b3: 'Работа в распределённой команде по разметке данных со строгим соблюдением метрик точности и гайдлайнов.',
+        exp3_title: 'Оценка LLM и языковые проекты',
+        exp3_desc: 'Более 20 подтверждённых сертификатов OneForma по оценке больших языковых моделей (LLM evaluation), транскрибации аудио и работе с языковыми парами (RU–EN, RU–UZ, EN–UZ, UZ–EN).',
+        exp4_title: 'Тендерная аналитика и закупки (ИП)',
+        exp4_badge: 'Профильная подготовка',
+        exp4_sub: 'Анализ закупок и юнит-экономика сделок',
+        exp4_desc: 'Разбор тендерной документации, проверка договоров, поиск и сравнение поставщиков, расчёт логистики, себестоимости и итоговой маржинальности участия в закупках.',
+        sec_projects: 'Ключевой проект',
+        project_tag: 'Python • Автоматизация отчётности',
+        project_subtitle: 'Telegram-бот для автоматической сверки таблиц, выгрузок из 1С и генерации PDF-отчётов',
+        project_open_btn: 'Открыть бота в Telegram',
+        project_desc: 'Практический инструмент для финансовой и операционной сверки табличных данных (.xlsx, .csv, выгрузки из 1С и Google Sheets). Бот принимает два файла, сопоставляет записи по ключевому столбцу и столбцу значений, находит расхождения и формирует готовый PDF-отчёт с интерфейсом на русском, английском и узбекском языках.',
+        stack_label: 'Технологии:',
+        sec_skills: 'Ключевые компетенции',
+        skill_cat1: 'Аналитика данных и финансы',
+        sk_excel: 'Microsoft Excel (сводные таблицы)',
+        sk_1c: '1С (базовый)',
+        sk_eda: 'Разведочный анализ (EDA)',
+        sk_math: 'Математическая статистика',
+        sk_tender: 'Тендерные закупки и маржинальность',
+        sk_bank: 'Банковское дело',
+        skill_cat2: 'AI, LLM и разметка данных',
+        sk_llm_eval: 'Оценка и тестирование LLM',
+        sk_prompt: 'Промпт-инжиниринг',
+        sk_qa: 'Контроль качества данных (QA)',
+        sk_transcribe: 'Транскрибация и локализация',
+        skill_cat3: 'Разработка и инфраструктура',
+        sk_sql: 'SQL (базовый)',
+        sk_web: 'Создание сайтов и Telegram-ботов',
+        sk_net: 'Сети: IP, DNS, HTTP/HTTPS, VPN, прокси',
+        sk_vps: 'Базовая настройка Linux-серверов',
+        skill_cat4: 'Презентации и инструменты',
+        sk_reports: 'Визуализация и отчётность',
+        sec_education: 'Образование и база',
+        edu1_title: 'AIFU (Aniq va Ijtimoiy Fanlar Universiteti)',
+        edu1_course: '3-й курс',
+        edu1_desc: 'Направление «Банковское дело» • Ташкент, заочная форма обучения (позволяет работать полный рабочий день).',
+        edu2_title: 'Математическая база',
+        edu2_desc: '2 года дополнительной углублённой подготовки по математике',
+        edu3_title: 'Английский язык',
+        edu3_desc: '1 год интенсивных языковых курсов (уровень B1–B2)',
+        sec_langs: 'Владение языками',
+        lang_uz_name: 'Узбекский',
+        lang_uz_sub: 'Родной язык',
+        lang_ru_name: 'Русский',
+        lang_ru_sub: 'Свободное владение',
+        lang_en_name: 'Английский',
+        lang_en_sub: 'Рабочий / технический',
+        direct_tg: 'Прямая связь:',
+        footer_copy: '© 2026 Аскаров Одилбек (Odilbek Askarov).',
+        toast_copied: 'Скопировано: '
+      },
+      en: {
+        nav_name: 'Odilbek Askarov',
+        nav_about: 'Profile',
+        nav_experience: 'Experience',
+        nav_projects: 'Project',
+        nav_skills: 'Skills',
+        nav_education: 'Education',
+        hero_badge: 'Open to Full-Time & Remote Roles',
+        hero_location: 'Tashkent (Almazar District) / Remote',
+        hero_name: 'Odilbek Askarov',
+        hero_role: 'Data Analyst • AI & LLM Specialist • Python Developer',
+        hero_bio_1: 'Multidisciplinary Data Analyst with 1.5+ years of experience in sports eventing analytics (Intelldetect OÜ) and data annotation for Computer Vision and LLM models (Bigbro.ai, OneForma). 3rd-year Banking undergraduate student (AIFU, Tashkent, part-time/extramural program — fully available for full-time and autonomous work).',
+        hero_bio_2: 'Completed specialized training in public procurement tenders and sole proprietorship (IE) operations: reviewing tender documentation, verifying contracts, sourcing suppliers, and calculating logistics and deal margins. Proficient in Google Sheets, Microsoft Excel, basic 1C, Python automation, and networking fundamentals.',
+        btn_copy_tg: 'Copy Telegram',
+        btn_pdf: 'Save as PDF',
+        stat_exp: 'years in data analytics & AI annotation',
+        stat_cert: 'OneForma certifications (LLM / QA)',
+        stat_langs: 'languages: UZ (Native), RU (C1–C2), EN',
+        sec_experience: 'Work Experience & Achievements',
+        exp1_title: 'Data Analyst (Sports Eventing)',
+        exp1_period: '05.2026 — Present',
+        exp1_b1: 'Analysis and tagging of sports match events (sports eventing), pre-match data preparation, and quality assurance (QA).',
+        exp1_b2: 'Maintaining operational reporting in Google Sheets and delivering analytical summaries to management.',
+        exp1_b3: 'Processing, validating, and entering structured data into information systems and databases.',
+        exp2_title: 'Data Annotator (Computer Vision)',
+        exp2_period: '05.2025 — 09.2026',
+        exp2_b1: 'Annotated sports video footage to train Computer Vision models.',
+        exp2_b2: 'Performed on-field object detection and tracking using Bounding Boxes, validating and correcting AI model predictions.',
+        exp2_b3: 'Collaborated within a distributed data annotation team under strict accuracy metrics and guidelines.',
+        exp3_title: 'LLM Evaluation & Language Projects',
+        exp3_desc: 'Earned 20+ verified OneForma certifications in Large Language Model (LLM) evaluation, audio transcription, and bilingual language pairs (RU–EN, RU–UZ, EN–UZ, UZ–EN).',
+        exp4_title: 'Tender Analytics & Procurement (IE)',
+        exp4_badge: 'Specialized Training',
+        exp4_sub: 'Procurement analysis & unit economics',
+        exp4_desc: 'Analyzing tender documentation, auditing contracts, sourcing and comparing suppliers, and calculating logistics, cost structure, and net profit margins.',
+        sec_projects: 'Featured Project',
+        project_tag: 'Python • Reporting Automation',
+        project_subtitle: 'Telegram bot for automated spreadsheet reconciliation, 1C exports, and PDF reporting',
+        project_open_btn: 'Open Bot in Telegram',
+        project_desc: 'A practical tool for financial and operational reconciliation of tabular files (.xlsx, .csv, 1C exports, and Google Sheets). Ingests two datasets, matches records by key and value columns, detects discrepancies, and generates a structured PDF report with RU / EN / UZ interface support.',
+        stack_label: 'Tech Stack:',
+        sec_skills: 'Core Competencies',
+        skill_cat1: 'Data Analytics & Finance',
+        sk_excel: 'Microsoft Excel (Pivot Tables)',
+        sk_1c: '1C Accounting (Basic)',
+        sk_eda: 'Exploratory Data Analysis (EDA)',
+        sk_math: 'Mathematical Statistics',
+        sk_tender: 'Tender Procurement & Margin Analysis',
+        sk_bank: 'Banking & Finance',
+        skill_cat2: 'AI, LLM & Data Annotation',
+        sk_llm_eval: 'LLM Evaluation & Testing',
+        sk_prompt: 'Prompt Engineering',
+        sk_qa: 'Data Quality Assurance (QA)',
+        sk_transcribe: 'Transcription & Localization',
+        skill_cat3: 'Development & Infrastructure',
+        sk_sql: 'SQL (Basic)',
+        sk_web: 'Websites & Telegram Bots',
+        sk_net: 'Networking: IP, DNS, HTTP/HTTPS, VPN, Proxy',
+        sk_vps: 'Basic Linux Server Setup',
+        skill_cat4: 'Presentations & Tools',
+        sk_reports: 'Data Visualization & Reporting',
+        sec_education: 'Education & Foundation',
+        edu1_title: 'AIFU (University of Exact and Social Sciences)',
+        edu1_course: '3rd Year',
+        edu1_desc: 'Major in Banking • Tashkent, extramural/part-time track (available for full-time employment).',
+        edu2_title: 'Mathematics Foundation',
+        edu2_desc: '2 years of additional advanced mathematics coursework',
+        edu3_title: 'English Language',
+        edu3_desc: '1 year of intensive English language courses (B1–B2 level)',
+        sec_langs: 'Languages',
+        lang_uz_name: 'Uzbek',
+        lang_uz_sub: 'Native speaker',
+        lang_ru_name: 'Russian',
+        lang_ru_sub: 'Full professional proficiency',
+        lang_en_name: 'English',
+        lang_en_sub: 'Working / technical proficiency',
+        direct_tg: 'Direct contact:',
+        footer_copy: '© 2026 Odilbek Askarov.',
+        toast_copied: 'Copied: '
+      }
+    };
+
+    let currentLang = 'ru';
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      const dict = translations[lang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      const btnRu = document.getElementById('btn-ru');
+      const btnEn = document.getElementById('btn-en');
+      const activeClasses = ['bg-white', 'dark:bg-slate-700', 'text-slate-900', 'dark:text-white', 'shadow-sm'];
+      const inactiveClasses = ['text-slate-600', 'dark:text-slate-400', 'hover:text-slate-900', 'dark:hover:text-white'];
+
+      if (lang === 'ru') {
+        btnRu.classList.add(...activeClasses);
+        btnRu.classList.remove(...inactiveClasses);
+        btnEn.classList.remove(...activeClasses);
+        btnEn.classList.add(...inactiveClasses);
+      } else {
+        btnEn.classList.add(...activeClasses);
+        btnEn.classList.remove(...inactiveClasses);
+        btnRu.classList.remove(...activeClasses);
+        btnRu.classList.add(...inactiveClasses);
+      }
+    }
+
+    function initTheme() {
+      const savedTheme = localStorage.getItem('resume_theme');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('resume_theme', isDark ? 'dark' : 'light');
+    }
+
+    function copyText(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(translations[currentLang].toast_copied + text);
+      } catch (err) {
+        console.error('Copy error:', err);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      toastText.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2500);
+    }
+
+    initTheme();
+  </script>
+</body>
+</html>
+```
